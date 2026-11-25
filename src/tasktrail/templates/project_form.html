@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_macros.html" import form_field %}
 
 {% block title %}New project | TaskTrail{% endblock %}
 
@@ -16,19 +17,13 @@
     </div>
   {% endif %}
 
-  <form method="post" action="{{ url_for('project_new') }}">
-    <div class="mb-3">
-      <label for="name" class="form-label">Name</label>
-      <input type="text" class="form-control" id="name" name="name">
-    </div>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
 
-    <div class="mb-3">
-      <label for="description" class="form-label">Description</label>
-      <textarea class="form-control" id="description" name="description"
-                rows="3"></textarea>
-    </div>
+    {{ form_field(form.name) }}
+    {{ form_field(form.description) }}
 
-    <button type="submit" class="btn btn-primary">Create project</button>
+    {{ form.submit(class="btn btn-primary") }}
     <a class="btn btn-outline-secondary"
        href="{{ url_for('project_list') }}">Cancel</a>
   </form>

@@ -18,3 +18,10 @@
     <td>{{ task.due }}</td>
   </tr>
 {% endmacro %}
+
+{% macro form_field(field) %}
+  <div class="mb-3">
+    {{ field.label(class="form-label") }}
+    {{ field(class="form-control") }}
+  </div>
+{% endmacro %}
