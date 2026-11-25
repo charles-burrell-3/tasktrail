@@ -43,7 +43,12 @@ def project_detail(project_id):
 
 @app.route("/projects/new", methods=["GET", "POST"])
 def project_new():
-    return 'A form to create a project will go here.'
+    if request.method == "POST":
+        name = request.form.get("name", "")
+        description = request.form.get("description", "")
+        print("Received a new project:", name, "|", description)
+        return render_template("project_form.html", submitted=request.form)
+    return render_template("project_form.html", submitted=None)
 
 
 @app.route("/go-to-projects")
@@ -55,6 +60,23 @@ def go_to_projects():
 def go_to_first_project():
     return redirect(url_for("project_detail", project_id=1))
 
+@app.route("/form-test", methods=["GET", "POST"])
+def form_test():
+    if request.method == "POST":
+        return jsonify(method="POST", data=request.form.to_dict())
+    return """
+        <h2>GET form</h2>
+        <form method="get" action="/form-test">
+          <input type="text" name="q">
+          <button type="submit">Send with GET</button>
+        </form>
+
+        <h2>POST form</h2>
+        <form method="post" action="/form-test">
+          <input type="text" name="q">
+          <button type="submit">Send with POST</button>
+        </form>
+    """
 
 @app.route("/echo")
 def echo():
