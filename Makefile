@@ -27,3 +27,5 @@ check:
 	uv run verify_env.py --stage 4
 run:
 	uv run flask --app tasktrail --debug run --port 8000
+routes:
+	uv run flask --app tasktrail routes
