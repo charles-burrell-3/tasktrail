@@ -4,12 +4,10 @@
 ```mermaid
 erDiagram
     USERS ||--o{ PROJECTS : owns
-```
-````
-    PROJECTS {
+     PROJECTS {
         integer id PK
         text name
         integer user_id FK
     }
-````
+```
 ````
