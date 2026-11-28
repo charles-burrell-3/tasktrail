@@ -6,6 +6,18 @@ TaskTrail is a web app for organizing projects and tasks. Each user
 has their own projects, and each project has its own tasks. I'm
 building it while learning web development with Python and Flask.
 
+## Features
+
+- Create, edit and delete projects
+- Add, edit and delete tasks inside each project
+- Forms with validation and CSRF protection
+- Flash messages after every action
+
+## Known limitations
+
+- Data is stored in memory and is lost when the app restarts
+- There are no user accounts yet, so everyone sees the same data
+
 ## Author
 
 Charles Burrell
@@ -97,3 +109,4 @@ choco install uv -y
 | `test`     | Runs all tests  and opens test coverage report             |
 | `coverage` | Opens the coverage report (when coverage has failed)       |
 | `run`      | Runs the local dev server                                  |
+| `routes`   | Prints out all of the available routes                     |
