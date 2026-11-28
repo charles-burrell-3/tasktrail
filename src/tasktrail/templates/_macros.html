@@ -8,7 +8,7 @@
   {% endif %}
 {% endmacro %}
 
-{% macro task_row(task) %}
+{% macro task_row(task, project) %}
   <tr>
     <td class="{{ 'task-done' if task.status == 'done' else '' }}">
       {{ task.title }}
@@ -16,6 +16,12 @@
     <td>{{ status_badge(task.status) }}</td>
     <td>{{ task.priority }}</td>
     <td>{{ task.due or "—" }}</td>
+    <td class="text-end">
+      <a class="btn btn-sm btn-outline-secondary"
+         href="{{ url_for('task_edit', project_id=project.id, task_id=task.id) }}">Edit</a>
+      <a class="btn btn-sm btn-outline-danger"
+         href="{{ url_for('task_delete', project_id=project.id, task_id=task.id) }}">Delete</a>
+    </td>
   </tr>
 {% endmacro %}
 
