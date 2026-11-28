@@ -1,4 +1,3 @@
-````
 # TaskTrail database design
 
 ```mermaid
@@ -10,4 +9,3 @@ erDiagram
         integer user_id FK
     }
 ```
-````
