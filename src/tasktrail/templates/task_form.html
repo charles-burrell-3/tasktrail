@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_macros.html" import form_field %}
+
+{% block title %}New task | TaskTrail{% endblock %}
+
+{% block content %}
+  <h1 class="mb-1">New task</h1>
+  <p class="text-body-secondary mb-4">in {{ project.name }}</p>
+
+  {% if submitted %}
+    <div class="alert alert-info">
+      <strong>You submitted:</strong>
+      <ul class="mb-0">
+        {% for key, value in submitted.items() %}
+          <li>{{ key }}: {{ value }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+
+    {{ form_field(form.title) }}
+    {{ form_field(form.status) }}
+    {{ form_field(form.priority) }}
+    {{ form_field(form.due) }}
+
+    {{ form.submit(class="btn btn-primary") }}
+    <a class="btn btn-outline-secondary"
+       href="{{ url_for('project_detail', project_id=project.id) }}">Cancel</a>
+  </form>
+{% endblock %}

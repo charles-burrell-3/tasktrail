@@ -8,7 +8,10 @@
   {% set doing_count = project.tasks|selectattr("status", "equalto", "in_progress")|list|length %}
   {% set done_count = project.tasks|selectattr("status", "equalto", "done")|list|length %}
 
-  <h1>{{ project.name }}</h1>
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h1 class="mb-0">{{ project.name }}</h1>
+    <a class="btn btn-primary" href="{{ url_for('task_new', project_id=project.id) }}">Add task</a>
+  </div>
   <p class="lead">{{ project.description }}</p>
 
   {% if project.tasks %}

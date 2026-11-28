@@ -1,8 +1,82 @@
+from datetime import date
+
 from flask_wtf import FlaskForm
-from wtforms import StringField, SubmitField, TextAreaField
+from wtforms import (
+    DateField,
+    IntegerField,
+    SelectField,
+    StringField,
+    SubmitField,
+    TextAreaField,
+)
+from wtforms.validators import (
+    DataRequired,
+    InputRequired,
+    Length,
+    NumberRange,
+    Optional,
+    ValidationError,
+)
+
+
+def strip_text(value):
+    """Remove spaces from both ends of a text value."""
+    return value.strip() if value else value
 
 
 class ProjectForm(FlaskForm):
-    name = StringField("Name")
-    description = TextAreaField("Description")
+    name = StringField(
+        "Name",
+        filters=[strip_text],
+        validators=[
+            DataRequired(message="Please give your project a name."),
+            Length(max=80, message="Keep the name to 80 characters or fewer."),
+        ],
+    )
+    description = TextAreaField(
+        "Description",
+        filters=[strip_text],
+        validators=[
+            Length(max=500, message="Keep the description to 500 characters or fewer."),
+        ],
+    )
     submit = SubmitField("Create project")
+
+class TaskForm(FlaskForm):
+    title = StringField(
+        "Title",
+        filters=[strip_text],
+        validators=[
+            DataRequired(message="Please give the task a title."),
+            Length(max=100, message="Keep the title to 100 characters or fewer."),
+        ],
+    )
+    status = SelectField(
+        "Status",
+        choices=[
+            ("todo", "To do"),
+            ("in_progress", "In progress"),
+            ("done", "Done"),
+        ],
+    )
+    priority = IntegerField(
+        "Priority (1 is the most important, 3 the least)",
+        default=2,
+        validators=[
+            InputRequired(message="Please choose a priority."),
+            NumberRange(min=1, max=3, message="Priority must be 1, 2 or 3."),
+        ],
+    )
+    due = DateField(
+        "Due date (optional)",
+        validators=[Optional()],
+    )
+    submit = SubmitField("Save task")
+
+
+class NewTaskForm(TaskForm):
+    """The form for creating a task. It also rejects due dates in the past."""
+
+    def validate_due(self, field):
+        if field.data and field.data < date.today():
+            raise ValidationError("The due date can't be in the past.")
