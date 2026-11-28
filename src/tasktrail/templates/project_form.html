@@ -6,17 +6,6 @@
 {% block content %}
   <h1 class="mb-4">New project</h1>
 
-  {% if submitted %}
-    <div class="alert alert-info">
-      <strong>You submitted:</strong>
-      <ul class="mb-0">
-        {% for key, value in submitted.items() %}
-          <li>{{ key }}: {{ value }}</li>
-        {% endfor %}
-      </ul>
-    </div>
-  {% endif %}
-
   <form method="post" novalidate>
     {{ form.hidden_tag() }}
 

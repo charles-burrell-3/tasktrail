@@ -15,7 +15,7 @@
     </td>
     <td>{{ status_badge(task.status) }}</td>
     <td>{{ task.priority }}</td>
-    <td>{{ task.due }}</td>
+    <td>{{ task.due or "—" }}</td>
   </tr>
 {% endmacro %}
 

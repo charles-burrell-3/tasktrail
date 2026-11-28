@@ -1,6 +1,17 @@
-from flask import Flask, redirect, url_for, jsonify, request, abort, render_template, flash
+from flask import (
+    Flask,
+    abort,
+    flash,
+    jsonify,
+    redirect,
+    render_template,
+    request,
+    url_for,
+)
+
 from .forms import NewTaskForm, ProjectForm
-from tasktrail.sample_data import PROJECTS
+from .sample_data import PROJECTS
+from .store import add_project, add_task
 
 app = Flask(__name__)
 app.config["APP_NAME"] = "TaskTrail"
@@ -34,38 +45,30 @@ def project_detail(project_id):
 def task_new(project_id):
     project = get_project_or_404(project_id)
     form = NewTaskForm()
-    submitted = None
 
     if form.validate_on_submit():
-        submitted = {
-            "title": form.title.data,
-            "status": form.status.data,
-            "priority": form.priority.data,
-            "due": form.due.data,
-        }
-        print("Received a new task for", project["name"], ":", submitted)
-    elif request.method == "POST":
-        print("Form not accepted:", form.errors)
+        task = add_task(
+            project,
+            form.title.data,
+            form.status.data,
+            form.priority.data,
+            form.due.data,
+        )
+        flash(f'Task "{task["title"]}" was added.', "success")
+        return redirect(url_for("project_detail", project_id=project["id"]))
 
-    return render_template(
-        "task_form.html", form=form, project=project, submitted=submitted
-    )
+    return render_template("task_form.html", form=form, project=project)
 
 @app.route("/projects/new", methods=["GET", "POST"])
 def project_new():
     form = ProjectForm()
-    submitted = None
 
     if form.validate_on_submit():
-        submitted = {
-            "name": form.name.data,
-            "description": form.description.data,
-        }
-        print("Received a new project:", submitted)
-    elif request.method == "POST":
-        print("Form not accepted:", form.errors)
+        project = add_project(form.name.data, form.description.data)
+        flash(f'Project "{project["name"]}" was created.', "success")
+        return redirect(url_for("project_detail", project_id=project["id"]))
 
-    return render_template("project_form.html", form=form, submitted=submitted)
+    return render_template("project_form.html", form=form)
 
 @app.errorhandler(404)
 def page_not_found(error):
