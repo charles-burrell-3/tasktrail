@@ -6,7 +6,7 @@ endif
 .PHONY: help hello update install lint test coverage run
 
 help:
-	@echo Targets are help, hello, update and check
+	@echo Targets are help, hello, update, check, run, routes, db, lint, test
 update:
 	uv lock
 	uv sync
@@ -29,3 +29,5 @@ run:
 	uv run flask --app tasktrail --debug run --port 8000
 routes:
 	uv run flask --app tasktrail routes
+db:
+	sqlite3 practice.db ".read sql/04-tags.sql"
