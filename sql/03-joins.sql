@@ -2,15 +2,6 @@
 
 .read sql/00-build.sql
 
--- A little more data, so the queries have something to chew on.
-INSERT INTO projects (name, description, user_id) VALUES
-    ('Garden', 'Spring planting', 2);
-
-INSERT INTO tasks (title, notes, status, priority, due_date, project_id) VALUES
-    ('Order seeds', NULL, 'todo', 1, '2026-12-05', 4),
-    ('Build planter', 'Cedar boards', 'in_progress', 2, '2026-12-12', 4),
-    ('Buy gloves', NULL, 'done', 3, '2026-11-20', 4);
-
 -- shows tasks with associated projects
 SELECT t.title, p.name AS project
 FROM tasks AS t

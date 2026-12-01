@@ -9,6 +9,8 @@ PRAGMA foreign_keys = ON;
 DROP TABLE IF EXISTS tasks;
 DROP TABLE IF EXISTS projects;
 DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS task_tags;
+DROP TABLE IF EXISTS tags;
 
 CREATE TABLE users (
     id            INTEGER PRIMARY KEY,
@@ -55,3 +57,12 @@ INSERT INTO tasks (title, notes, status, priority, due_date, project_id) VALUES
     ('Buy gifts', 'Don''t forget the neighbours', 'todo', 2, '2026-12-20', 2),
     ('Book travel', NULL, 'done', 1, '2026-11-30', 2),
     ('Write thank-you notes', NULL, 'todo', 3, NULL, 2);
+
+-- A little more data, so the queries have something to chew on.
+INSERT INTO projects (name, description, user_id) VALUES
+    ('Garden', 'Spring planting', 2);
+
+INSERT INTO tasks (title, notes, status, priority, due_date, project_id) VALUES
+    ('Order seeds', NULL, 'todo', 1, '2026-12-05', 4),
+    ('Build planter', 'Cedar boards', 'in_progress', 2, '2026-12-12', 4),
+    ('Buy gloves', NULL, 'done', 3, '2026-11-20', 4);
