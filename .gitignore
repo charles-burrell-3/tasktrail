@@ -9,3 +9,6 @@ __pycache__/
 **/__pycache__/
 .idea3
 instance/
+*.db
+*.sqlite3
+*.testdb

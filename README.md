@@ -39,6 +39,15 @@ The following details how to install all of the prerequisites for this project:
   * Windows:[Chocolatey](https://chocolatey.org/)
   * Linux: [Homebrew](https://brew.sh/)
 
+## Database design
+
+TaskTrail's data model is described in `docs/er-diagram.md`.
+
+The `sql/` folder has practice scripts that build a small TaskTrail database in
+SQLite. To build it and run the tag queries:
+
+    sqlite3 practice.db ".read sql/04-tags.sql"
+
 ### Package managers
 #### MacOS
 ```bash

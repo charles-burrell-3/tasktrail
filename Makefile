@@ -29,6 +29,5 @@ run:
 	uv run flask --app tasktrail --debug run --port 8000
 routes:
 	uv run flask --app tasktrail routes
-
 seed:
 	uv run flask --app tasktrail seed
