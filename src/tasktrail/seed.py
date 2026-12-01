@@ -10,20 +10,19 @@ def seed():
     db.create_all()
 
     for item in PROJECTS:
-        project = Project(name=item["name"], description=item["description"])
-        db.session.add(project)
-        db.session.flush()  # sends the INSERT, so project.id has a value
-
-        for t in item["tasks"]:
-            due = date.fromisoformat(t["due"]) if t.get("due") else None
-            db.session.add(
+        project = Project(
+            name=item["name"],
+            description=item["description"],
+            tasks=[
                 Task(
                     title=t["title"],
                     status=t["status"],
                     priority=t["priority"],
-                    due_date=due,
-                    project_id=project.id,
+                    due_date=date.fromisoformat(t["due"]) if t.get("due") else None,
                 )
-            )
+                for t in item["tasks"]
+            ],
+        )
+        db.session.add(project)
 
     db.session.commit()

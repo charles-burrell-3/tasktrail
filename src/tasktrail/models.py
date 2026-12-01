@@ -12,7 +12,7 @@ from sqlalchemy import (
     func,
 )
 from sqlalchemy.engine import Engine
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
 class Base(DeclarativeBase):
@@ -54,6 +54,11 @@ class Project(db.Model):
     name: Mapped[str] = mapped_column(String(80))
     description: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    tasks: Mapped[list["Task"]] = relationship(
+        back_populates="project",
+        cascade="all, delete-orphan",
+        order_by="Task.id",
+    )
 
     def __repr__(self):
         return f"<Project {self.id}: {self.name}>"
@@ -76,9 +81,8 @@ class Task(db.Model):
     priority: Mapped[int] = mapped_column(default=2)
     due_date: Mapped[date | None]
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
-    project_id: Mapped[int] = mapped_column(
-        ForeignKey("projects.id", ondelete="CASCADE")
-    )
+    project_id: Mapped[int] = mapped_column( ForeignKey("projects.id", ondelete="CASCADE"))
+    project: Mapped["Project"] = relationship(back_populates="tasks")
 
     def __repr__(self):
         return f"<Task {self.id}: {self.title}>"
