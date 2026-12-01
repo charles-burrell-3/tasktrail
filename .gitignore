@@ -8,3 +8,6 @@ __pycache__/
 .DS_Store
 **/__pycache__/
 .idea3
+*.db
+*.sqlite3
+*.testdb
