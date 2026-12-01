@@ -1,5 +1,6 @@
 from datetime import date
 
+import click
 from flask import (
     Flask,
     abort,
@@ -21,13 +22,21 @@ from .store import (add_project,
                     find_task,
                     update_project,
                     update_task, )
+from .seed import seed
 
 app = Flask(__name__)
 app.config["APP_NAME"] = "TaskTrail"
 app.config["SECRET_KEY"] = "dev-only-not-a-real-secret"
 csrf = CSRFProtect(app)
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///tasktrail.db"
+app.config["SQLALCHEMY_ECHO"] = True
 db.init_app(app)
+
+@app.cli.command("seed")
+def seed_command():
+    """Reset the database and load the sample data."""
+    seed()
+    click.echo("Database reset, and sample data loaded.")
 
 
 def main() -> None:

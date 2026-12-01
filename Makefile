@@ -3,10 +3,10 @@ SHELL := powershell.exe
 .SHELLFLAGS := -NoProfile -Command
 endif
 
-.PHONY: help hello update install lint test coverage run
+.PHONY: help hello update install lint test coverage run check routes seed
 
 help:
-	@echo Targets are help, hello, update and check
+	@echo Targets are help,hello,update,install,lint,test,coverage,run,check,routes and seed
 update:
 	uv lock
 	uv sync
@@ -29,3 +29,6 @@ run:
 	uv run flask --app tasktrail --debug run --port 8000
 routes:
 	uv run flask --app tasktrail routes
+
+seed:
+	uv run flask --app tasktrail seed
