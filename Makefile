@@ -3,10 +3,10 @@ SHELL := powershell.exe
 .SHELLFLAGS := -NoProfile -Command
 endif
 
-.PHONY: help hello update install lint test coverage run
+.PHONY: help hello update install lint test coverage run check routes seed
 
 help:
-	@echo Targets are help, hello, update, check, run, routes, db, lint, test
+	@echo Targets are help,hello,update,install,lint,test,coverage,run,check,routes and seed
 update:
 	uv lock
 	uv sync
@@ -24,10 +24,10 @@ install:
 	uv add --dev pytest
 	uv add --dev pytest-coverage
 check:
-	uv run verify_env.py --stage 53
+	uv run verify_env.py --stage 6
 run:
 	uv run flask --app tasktrail --debug run --port 8000
 routes:
 	uv run flask --app tasktrail routes
-db:
-	sqlite3 practice.db ".read sql/04-tags.sql"
+seed:
+	uv run flask --app tasktrail seed

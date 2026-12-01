@@ -1,29 +1,43 @@
 from datetime import date
+
+import click
 from flask import (
     Flask,
     abort,
     flash,
-    jsonify,
     redirect,
     render_template,
     request,
     url_for,
 )
 from flask_wtf.csrf import CSRFProtect
+
 from .forms import NewTaskForm, ProjectForm, TaskForm
+from .models import db
 from .sample_data import PROJECTS
 from .store import (add_project,
-    add_task,
-    delete_project,
-    delete_task,
-    find_task,
-    update_project,
-    update_task,)
+                    add_task,
+                    delete_project,
+                    delete_task,
+                    find_task,
+                    update_project,
+                    update_task, )
+from .seed import seed
 
 app = Flask(__name__)
 app.config["APP_NAME"] = "TaskTrail"
 app.config["SECRET_KEY"] = "dev-only-not-a-real-secret"
 csrf = CSRFProtect(app)
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///tasktrail.db"
+app.config["SQLALCHEMY_ECHO"] = True
+db.init_app(app)
+
+@app.cli.command("seed")
+def seed_command():
+    """Reset the database and load the sample data."""
+    seed()
+    click.echo("Database reset, and sample data loaded.")
+
 
 def main() -> None:
     print("Hello from tasktrail!")
@@ -32,6 +46,7 @@ def main() -> None:
 @app.route("/")
 def home():
     return render_template("home.html")
+
 
 @app.route("/about")
 def about():
@@ -48,6 +63,7 @@ def project_detail(project_id):
     project = get_project_or_404(project_id)
     return render_template("project_detail.html", project=project)
 
+
 @app.route("/projects/new", methods=["GET", "POST"])
 def project_new():
     form = ProjectForm()
@@ -63,6 +79,7 @@ def project_new():
         heading="New project",
         cancel_url=url_for("project_list"),
     )
+
 
 @app.route("/projects/<int:project_id>/tasks/new", methods=["GET", "POST"])
 def task_new(project_id):
@@ -88,6 +105,7 @@ def task_new(project_id):
         cancel_url=url_for("project_detail", project_id=project["id"]),
     )
 
+
 @app.route("/projects/<int:project_id>/edit", methods=["GET", "POST"])
 def project_edit(project_id):
     project = get_project_or_404(project_id)
@@ -107,7 +125,7 @@ def project_edit(project_id):
     )
 
 
-@app.route("/projects/<int:project_id>/tasks/<int:task_id>/edit",methods=["GET", "POST"],)
+@app.route("/projects/<int:project_id>/tasks/<int:task_id>/edit", methods=["GET", "POST"], )
 def task_edit(project_id, task_id):
     project = get_project_or_404(project_id)
     task = get_task_or_404(project, task_id)
@@ -133,6 +151,7 @@ def task_edit(project_id, task_id):
         cancel_url=url_for("project_detail", project_id=project["id"]),
     )
 
+
 @app.route("/projects/<int:project_id>/delete", methods=["GET", "POST"])
 def project_delete(project_id):
     project = get_project_or_404(project_id)
@@ -150,7 +169,7 @@ def project_delete(project_id):
     )
 
 
-@app.route("/projects/<int:project_id>/tasks/<int:task_id>/delete", methods=["GET", "POST"],)
+@app.route("/projects/<int:project_id>/tasks/<int:task_id>/delete", methods=["GET", "POST"], )
 def task_delete(project_id, task_id):
     project = get_project_or_404(project_id)
     task = get_task_or_404(project, task_id)
@@ -167,6 +186,7 @@ def task_delete(project_id, task_id):
         cancel_url=url_for("project_detail", project_id=project["id"]),
     )
 
+
 @app.errorhandler(404)
 def page_not_found(error):
     return render_template("404.html"), 404
@@ -182,6 +202,7 @@ def get_project_or_404(project_id):
         if project["id"] == project_id:
             return project
     abort(404)
+
 
 def get_task_or_404(project, task_id):
     task = find_task(project, task_id)

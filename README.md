@@ -119,4 +119,4 @@ choco install uv -y
 | `coverage` | Opens the coverage report (when coverage has failed)       |
 | `run`      | Runs the local dev server                                  |
 | `routes`   | Prints out all of the available routes                     |
-| `db`       | Builds the sqllite Database                                |
+| `seed`     | Creates and populates database                             |
