@@ -1,63 +1,65 @@
-from .sample_data import PROJECTS
+from sqlalchemy import func, select
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import selectinload
+
+from .models import Project, Task, db
 
 
-def _next_id(items):
-    """Return one more than the biggest id in items (or 1 if it's empty)."""
-    return max((item["id"] for item in items), default=0) + 1
+def _save():
+    """Commit the session. If it fails, undo everything and re-raise."""
+    try:
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        raise
 
 
-def _due_text(due):
-    """Turn a date (or None) into the text we store."""
-    return due.isoformat() if due else ""
+def list_projects():
+    """All the projects, oldest first, with their tasks loaded."""
+    stmt = select(Project).options(selectinload(Project.tasks)).order_by(Project.id)
+    return db.session.scalars(stmt).all()
 
 
 def add_project(name, description):
-    project = {
-        "id": _next_id(PROJECTS),
-        "name": name,
-        "description": description,
-        "tasks": [],
-    }
-    PROJECTS.append(project)
+    project = Project(name=name, description=description)
+    db.session.add(project)
+    _save()
     return project
 
 
 def update_project(project, name, description):
-    project["name"] = name
-    project["description"] = description
+    project.name = name
+    project.description = description
+    _save()
 
 
 def delete_project(project):
-    PROJECTS.remove(project)
-
-
-def find_task(project, task_id):
-    """Find a task inside this project, or return None."""
-    for task in project["tasks"]:
-        if task["id"] == task_id:
-            return task
-    return None
+    db.session.delete(project)  # the cascade deletes its tasks too
+    _save()
 
 
 def add_task(project, title, status, priority, due):
-    all_tasks = [task for p in PROJECTS for task in p["tasks"]]
-    task = {
-        "id": _next_id(all_tasks),
-        "title": title,
-        "status": status,
-        "priority": priority,
-        "due": _due_text(due),
-    }
-    project["tasks"].append(task)
+    task = Task(title=title, status=status, priority=priority, due_date=due)
+    project.tasks.append(task)
+    _save()
     return task
 
 
 def update_task(task, title, status, priority, due):
-    task["title"] = title
-    task["status"] = status
-    task["priority"] = priority
-    task["due"] = _due_text(due)
+    task.title = title
+    task.priority = priority
+    task.due_date = due
+
+    # Keep completed_at in step with the status.
+    if status == "done" and task.status != "done":
+        task.completed_at = func.now()
+    elif status != "done":
+        task.completed_at = None
+    task.status = status
+
+    _save()
 
 
 def delete_task(project, task):
-    project["tasks"].remove(task)
+    project.tasks.remove(task)  # "delete-orphan" deletes it from the database
+    _save()
