@@ -1,5 +1,6 @@
 from datetime import date
 
+from flask_migrate import Migrate
 import click
 from flask import (
     Flask,
@@ -31,12 +32,13 @@ csrf = CSRFProtect(app)
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///tasktrail.db"
 app.config["SQLALCHEMY_ECHO"] = True
 db.init_app(app)
+migrate = Migrate(app, db, render_as_batch=True)
 
 @app.cli.command("seed")
 def seed_command():
     """Reset the database and load the sample data."""
     seed()
-    click.echo("Database reset, and sample data loaded.")
+    click.echo("Sample data reloaded.")
 
 
 def main() -> None:

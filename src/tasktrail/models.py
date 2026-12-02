@@ -88,13 +88,16 @@ class Task(db.Model):
     status: Mapped[str] = mapped_column(String(20), default="todo")
     priority: Mapped[int] = mapped_column(default=2)
     due_date: Mapped[date | None]
+    completed_at: Mapped[datetime | None]
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
     project_id: Mapped[int] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"))
     project: Mapped["Project"] = relationship(back_populates="tasks")
-    tags: Mapped[list["Tag"]] = relationship(secondary=task_tags, back_populates="tasks", order_by="Tag.name")
+    tags: Mapped[list["Tag"]] = relationship(secondary=task_tags, back_populates="tasks",
+                                             order_by="Tag.name")
 
     def __repr__(self):
         return f"<Task {self.id}: {self.title}>"
+
 
 class Tag(db.Model):
     __tablename__ = "tags"
