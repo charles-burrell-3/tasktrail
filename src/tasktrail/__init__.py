@@ -1,36 +1,29 @@
-from datetime import date
-
-from flask_migrate import Migrate
 import click
-from flask import (
-    Flask,
-    abort,
-    flash,
-    redirect,
-    render_template,
-    request,
-    url_for,
-)
-from flask_wtf.csrf import CSRFProtect
+from flask import Flask, render_template, flash, redirect, url_for, request
+from flask_migrate import Migrate
+from flask_wtf import CSRFProtect
+from sqlalchemy import select
 
 from .forms import NewTaskForm, ProjectForm, TaskForm
-from .models import db
+from .models import Project, Task, db
 from .sample_data import PROJECTS
-from .store import (add_project,
-                    add_task,
-                    delete_project,
-                    delete_task,
-                    find_task,
-                    update_project,
-                    update_task, )
 from .seed import seed
+from .store import (
+    add_project,
+    add_task,
+    delete_project,
+    delete_task,
+    list_projects,
+    update_project,
+    update_task,
+)
 
 app = Flask(__name__)
 app.config["APP_NAME"] = "TaskTrail"
 app.config["SECRET_KEY"] = "dev-only-not-a-real-secret"
 csrf = CSRFProtect(app)
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///tasktrail.db"
-app.config["SQLALCHEMY_ECHO"] = True
+app.config["SQLALCHEMY_ECHO"] = False
 db.init_app(app)
 migrate = Migrate(app, db, render_as_batch=True)
 
@@ -57,7 +50,7 @@ def about():
 
 @app.route("/projects")
 def project_list():
-    return render_template("projects.html", projects=PROJECTS)
+    return render_template("projects.html", projects=list_projects())
 
 
 @app.route("/projects/<int:project_id>")
@@ -72,8 +65,8 @@ def project_new():
 
     if form.validate_on_submit():
         project = add_project(form.name.data, form.description.data)
-        flash(f'Project "{project["name"]}" was created.', "success")
-        return redirect(url_for("project_detail", project_id=project["id"]))
+        flash(f'Project "{project.name}" was created.', "success")
+        return redirect(url_for("project_detail", project_id=project.id))
 
     return render_template(
         "project_form.html",
@@ -96,38 +89,38 @@ def task_new(project_id):
             form.priority.data,
             form.due.data,
         )
-        flash(f'Task "{task["title"]}" was added.', "success")
-        return redirect(url_for("project_detail", project_id=project["id"]))
+        flash(f'Task "{task.title}" was added.', "success")
+        return redirect(url_for("project_detail", project_id=project.id))
 
     return render_template(
         "task_form.html",
         form=form,
         project=project,
         heading="New task",
-        cancel_url=url_for("project_detail", project_id=project["id"]),
+        cancel_url=url_for("project_detail", project_id=project.id),
     )
 
 
 @app.route("/projects/<int:project_id>/edit", methods=["GET", "POST"])
 def project_edit(project_id):
     project = get_project_or_404(project_id)
-    form = ProjectForm(data=project)
+    form = ProjectForm(obj=project)
     form.submit.label.text = "Save changes"
 
     if form.validate_on_submit():
         update_project(project, form.name.data, form.description.data)
-        flash(f'Project "{project["name"]}" was updated.', "success")
-        return redirect(url_for("project_detail", project_id=project["id"]))
+        flash(f'Project "{project.name}" was updated.', "success")
+        return redirect(url_for("project_detail", project_id=project.id))
 
     return render_template(
         "project_form.html",
         form=form,
         heading="Edit project",
-        cancel_url=url_for("project_detail", project_id=project["id"]),
+        cancel_url=url_for("project_detail", project_id=project.id),
     )
 
 
-@app.route("/projects/<int:project_id>/tasks/<int:task_id>/edit", methods=["GET", "POST"], )
+@app.route("/projects/<int:project_id>/tasks/<int:task_id>/edit",  methods=["GET", "POST"],)
 def task_edit(project_id, task_id):
     project = get_project_or_404(project_id)
     task = get_task_or_404(project, task_id)
@@ -142,15 +135,15 @@ def task_edit(project_id, task_id):
             form.priority.data,
             form.due.data,
         )
-        flash(f'Task "{task["title"]}" was updated.', "success")
-        return redirect(url_for("project_detail", project_id=project["id"]))
+        flash(f'Task "{task.title}" was updated.', "success")
+        return redirect(url_for("project_detail", project_id=project.id))
 
     return render_template(
         "task_form.html",
         form=form,
         project=project,
         heading="Edit task",
-        cancel_url=url_for("project_detail", project_id=project["id"]),
+        cancel_url=url_for("project_detail", project_id=project.id),
     )
 
 
@@ -159,33 +152,38 @@ def project_delete(project_id):
     project = get_project_or_404(project_id)
 
     if request.method == "POST":
+        name = project.name  # grab it now, while the object still exists
         delete_project(project)
-        flash(f'Project "{project["name"]}" was deleted.', "success")
+        flash(f'Project "{name}" was deleted.', "success")
         return redirect(url_for("project_list"))
 
     return render_template(
         "confirm_delete.html",
-        what=f'the project "{project["name"]}"',
-        detail=f"This will also delete its {len(project['tasks'])} task(s).",
-        cancel_url=url_for("project_detail", project_id=project["id"]),
+        what=f'the project "{project.name}"',
+        detail=f"This will also delete its {len(project.tasks)} task(s).",
+        cancel_url=url_for("project_detail", project_id=project.id),
     )
 
 
-@app.route("/projects/<int:project_id>/tasks/<int:task_id>/delete", methods=["GET", "POST"], )
+@app.route(
+    "/projects/<int:project_id>/tasks/<int:task_id>/delete",
+    methods=["GET", "POST"],
+)
 def task_delete(project_id, task_id):
     project = get_project_or_404(project_id)
     task = get_task_or_404(project, task_id)
 
     if request.method == "POST":
+        title = task.title
         delete_task(project, task)
-        flash(f'Task "{task["title"]}" was deleted.', "success")
-        return redirect(url_for("project_detail", project_id=project["id"]))
+        flash(f'Task "{title}" was deleted.', "success")
+        return redirect(url_for("project_detail", project_id=project.id))
 
     return render_template(
         "confirm_delete.html",
-        what=f'the task "{task["title"]}"',
+        what=f'the task "{task.title}"',
         detail="",
-        cancel_url=url_for("project_detail", project_id=project["id"]),
+        cancel_url=url_for("project_detail", project_id=project.id),
     )
 
 
@@ -200,21 +198,20 @@ def server_error(error):
 
 
 def get_project_or_404(project_id):
-    for project in PROJECTS:
-        if project["id"] == project_id:
-            return project
-    abort(404)
+    return db.get_or_404(Project, project_id)
 
 
 def get_task_or_404(project, task_id):
-    task = find_task(project, task_id)
-    if task is None:
-        abort(404)
-    return task
+    """Find a task *inside this project*, or give a 404."""
+    stmt = select(Task).where(Task.id == task_id, Task.project_id == project.id)
+    return db.first_or_404(stmt)
 
 
 def task_form_data(task):
     """Prepare a stored task so a TaskForm can pre-fill itself from it."""
-    data = dict(task)
-    data["due"] = date.fromisoformat(task["due"]) if task["due"] else None
-    return data
+    return {
+        "title": task.title,
+        "status": task.status,
+        "priority": task.priority,
+        "due": task.due_date,
+    }

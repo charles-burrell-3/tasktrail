@@ -15,7 +15,7 @@
     </td>
     <td>{{ status_badge(task.status) }}</td>
     <td>{{ task.priority }}</td>
-    <td>{{ task.due or "—" }}</td>
+    <td>{{ task.due_date or "—" }}</td>
     <td class="text-end">
       <a class="btn btn-sm btn-outline-secondary"
          href="{{ url_for('task_edit', project_id=project.id, task_id=task.id) }}">Edit</a>
