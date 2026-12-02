@@ -24,8 +24,11 @@ app.config["SECRET_KEY"] = "dev-only-not-a-real-secret"
 csrf = CSRFProtect(app)
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///tasktrail.db"
 app.config["SQLALCHEMY_ECHO"] = False
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 db.init_app(app)
 migrate = Migrate(app, db, render_as_batch=True)
+
+
 
 @app.cli.command("seed")
 def seed_command():
@@ -120,7 +123,7 @@ def project_edit(project_id):
     )
 
 
-@app.route("/projects/<int:project_id>/tasks/<int:task_id>/edit",  methods=["GET", "POST"],)
+@app.route("/projects/<int:project_id>/tasks/<int:task_id>/edit", methods=["GET", "POST"], )
 def task_edit(project_id, task_id):
     project = get_project_or_404(project_id)
     task = get_task_or_404(project, task_id)
