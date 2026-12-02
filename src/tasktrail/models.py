@@ -9,7 +9,7 @@ from sqlalchemy import (
     String,
     Text,
     event,
-    func,
+    func, Column, Table,
 )
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
@@ -64,6 +64,14 @@ class Project(db.Model):
         return f"<Project {self.id}: {self.name}>"
 
 
+task_tags = Table(
+    "task_tags",
+    Base.metadata,
+    Column("task_id", ForeignKey("tasks.id", ondelete="CASCADE"), primary_key=True),
+    Column("tag_id", ForeignKey("tags.id", ondelete="CASCADE"), primary_key=True),
+)
+
+
 class Task(db.Model):
     __tablename__ = "tasks"
     __table_args__ = (
@@ -81,8 +89,25 @@ class Task(db.Model):
     priority: Mapped[int] = mapped_column(default=2)
     due_date: Mapped[date | None]
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
-    project_id: Mapped[int] = mapped_column( ForeignKey("projects.id", ondelete="CASCADE"))
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"))
     project: Mapped["Project"] = relationship(back_populates="tasks")
+    tags: Mapped[list["Tag"]] = relationship(secondary=task_tags, back_populates="tasks", order_by="Tag.name")
 
     def __repr__(self):
         return f"<Task {self.id}: {self.title}>"
+
+class Tag(db.Model):
+    __tablename__ = "tags"
+    __table_args__ = (
+        CheckConstraint("length(name) BETWEEN 1 AND 30", name="name_length"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(30), unique=True)
+
+    tasks: Mapped[list["Task"]] = relationship(
+        secondary=task_tags, back_populates="tags"
+    )
+
+    def __repr__(self):
+        return f"<Tag {self.id}: {self.name}>"
