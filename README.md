@@ -8,15 +8,23 @@ building it while learning web development with Python and Flask.
 
 ## Features
 
-- Create, edit and delete projects
-- Add, edit and delete tasks inside each project
+- Create, edit and delete projects and tasks
+- Tasks have a status, a priority and an optional due date
+- Tags, with a many-to-many link to tasks
+- Data is saved in a SQLite database, and survives restarts
 - Forms with validation and CSRF protection
-- Flash messages after every action
+
+## Getting started
+
+1. Install the dependencies: `uv sync`
+2. Build the database: `make upgrade`
+3. Load the sample data: `make seed`
+4. Run the app: `make run`, then open http://localhost:8000
 
 ## Known limitations
 
-- Data is stored in memory and is lost when the app restarts
 - There are no user accounts yet, so everyone sees the same data
+- Tags can't be added or removed from the pages yet
 
 ## Author
 
