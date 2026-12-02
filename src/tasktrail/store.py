@@ -21,7 +21,8 @@ def list_projects():
 
 
 def add_project(name, description):
-    project = Project(name=name, description=description)
+    # TEMPORARY: until login exists (Lesson 7.5), every new project goes to user 1.
+    project = Project(name=name, description=description, user_id=1)
     db.session.add(project)
     _save()
     return project
