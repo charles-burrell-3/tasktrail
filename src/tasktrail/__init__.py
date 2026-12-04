@@ -218,7 +218,12 @@ def server_error(error):
 
 
 def get_project_or_404(project_id):
-    return db.get_or_404(Project, project_id)
+    """Find one of the *current user's* projects, or give a 404."""
+    stmt = select(Project).where(
+        Project.id == project_id,
+        Project.user_id == current_user.id,
+    )
+    return db.first_or_404(stmt)
 
 
 def get_task_or_404(project, task_id):
