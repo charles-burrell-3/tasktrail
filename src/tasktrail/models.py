@@ -1,6 +1,6 @@
 import sqlite3
 from datetime import date, datetime
-
+from flask_login import UserMixin
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import (
     CheckConstraint,
@@ -9,10 +9,11 @@ from sqlalchemy import (
     String,
     Text,
     event,
-    func, Column, Table,
+    func, Column, Table, UniqueConstraint,
 )
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
+from werkzeug.security import check_password_hash, generate_password_hash
 
 
 class Base(DeclarativeBase):
@@ -43,6 +44,35 @@ def turn_on_sqlite_foreign_keys(dbapi_connection, connection_record):
         cursor.close()
 
 
+class User(UserMixin, db.Model):
+    __tablename__ = "users"
+    __table_args__ = (
+        CheckConstraint("length(username) BETWEEN 1 AND 30", name="username_length"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    email: Mapped[str] = mapped_column(String(120), unique=True)
+    username: Mapped[str] = mapped_column(String(30))
+    password_hash: Mapped[str] = mapped_column(String(255))
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+    projects: Mapped[list["Project"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
+    )
+    tags: Mapped[list["Tag"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
+    )
+
+    def set_password(self, password):
+        self.password_hash = generate_password_hash(password)
+
+    def check_password(self, password):
+        return check_password_hash(self.password_hash, password)
+
+    def __repr__(self):
+        return f"<User {self.id}: {self.username}>"
+
+
 class Project(db.Model):
     __tablename__ = "projects"
     __table_args__ = (
@@ -53,12 +83,14 @@ class Project(db.Model):
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(80))
     description: Mapped[str | None] = mapped_column(Text)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
     tasks: Mapped[list["Task"]] = relationship(
         back_populates="project",
         cascade="all, delete-orphan",
         order_by="Task.id",
     )
+    user: Mapped["User"] = relationship(back_populates="projects")
 
     def __repr__(self):
         return f"<Project {self.id}: {self.name}>"
@@ -103,10 +135,13 @@ class Tag(db.Model):
     __tablename__ = "tags"
     __table_args__ = (
         CheckConstraint("length(name) BETWEEN 1 AND 30", name="name_length"),
+        UniqueConstraint("user_id", "name", name="uq_tags_user_id_name"),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    name: Mapped[str] = mapped_column(String(30), unique=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    name: Mapped[str] = mapped_column(String(30))
+    user: Mapped["User"] = relationship(back_populates="tags")
 
     tasks: Mapped[list["Task"]] = relationship(
         secondary=task_tags, back_populates="tags"

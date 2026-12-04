@@ -11,8 +11,28 @@ building it while learning web development with Python and Flask.
 - Create, edit and delete projects and tasks
 - Tasks have a status, a priority and an optional due date
 - Tags, with a many-to-many link to tasks
+- User accounts: register, log in and log out, with hashed passwords
+- Every user sees only their own projects and tasks
 - Data is saved in a SQLite database, and survives restarts
 - Forms with validation and CSRF protection
+
+## Sample accounts (development only)
+
+After `make seed`, you can log in with:
+
+| Email             | Password         |
+|-------------------|------------------|
+| ada@example.com   | ada-password-1   |
+| grace@example.com | grace-password-1 |
+
+These passwords are public. Never use anything like them on a real site.
+
+## Known limitations
+
+- The `SECRET_KEY` is a development placeholder in the code. **Do not deploy this
+  app yet.**
+- No password reset, "remember me", email confirmation or rate limiting
+- Tags can't be added or removed from the pages yet
 
 ## Getting started
 
@@ -20,11 +40,6 @@ building it while learning web development with Python and Flask.
 2. Build the database: `make upgrade`
 3. Load the sample data: `make seed`
 4. Run the app: `make run`, then open http://localhost:8000
-
-## Known limitations
-
-- There are no user accounts yet, so everyone sees the same data
-- Tags can't be added or removed from the pages yet
 
 ## Author
 
