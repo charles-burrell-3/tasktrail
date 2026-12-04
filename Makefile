@@ -28,7 +28,7 @@ check:
 run:
 	uv run flask --app tasktrail --debug run --port 8000
 routes:
-	uv run flask --app tasktrail routes
+	uv run flask --app tasktrail routes --sort rule
 seed:
 	uv run flask --app tasktrail seed
 upgrade:

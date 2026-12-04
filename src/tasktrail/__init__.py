@@ -19,6 +19,7 @@ from .store import (
     update_task, find_user_by_email, add_user,
 )
 from .security import safe_next_url
+from .blueprints import main
 
 app = Flask(__name__)
 app.config["APP_NAME"] = "TaskTrail"
@@ -35,6 +36,8 @@ login_manager.login_view = "login"
 login_manager.login_message = "Please log in to see that page."
 login_manager.login_message_category = "info"
 login_manager.init_app(app)
+
+app.register_blueprint(main.bp)
 
 
 @login_manager.user_loader
@@ -53,14 +56,6 @@ def main() -> None:
     print("Hello from tasktrail!")
 
 
-@app.route("/")
-def home():
-    return render_template("home.html")
-
-
-@app.route("/about")
-def about():
-    return render_template("about.html")
 
 
 @app.route("/projects")
@@ -281,4 +276,4 @@ def login():
 def logout():
     logout_user()
     flash("You have been logged out.", "info")
-    return redirect(url_for("home"))
+    return redirect(url_for("main.home"))
