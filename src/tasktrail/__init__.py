@@ -82,7 +82,7 @@ def project_new():
     form = ProjectForm()
 
     if form.validate_on_submit():
-        project = add_project(form.name.data, form.description.data)
+        project = add_project(current_user, form.name.data, form.description.data)
         flash(f'Project "{project.name}" was created.', "success")
         return redirect(url_for("project_detail", project_id=project.id))
 
