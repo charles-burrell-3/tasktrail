@@ -1,6 +1,6 @@
 import sqlite3
 from datetime import date, datetime
-
+from flask_login import UserMixin
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import (
     CheckConstraint,
@@ -44,7 +44,7 @@ def turn_on_sqlite_foreign_keys(dbapi_connection, connection_record):
         cursor.close()
 
 
-class User(db.Model):
+class User(UserMixin, db.Model):
     __tablename__ = "users"
     __table_args__ = (
         CheckConstraint("length(username) BETWEEN 1 AND 30", name="username_length"),

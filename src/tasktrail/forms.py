@@ -9,6 +9,7 @@ from wtforms import (
     SubmitField,
     TextAreaField,
 )
+from wtforms import PasswordField
 from wtforms.validators import (
     DataRequired,
     InputRequired,
@@ -17,6 +18,12 @@ from wtforms.validators import (
     Optional,
     ValidationError,
 )
+from wtforms.validators import (
+    Email,
+    EqualTo,
+)
+
+from .store import find_user_by_email
 
 
 def strip_text(value):
@@ -80,3 +87,59 @@ class NewTaskForm(TaskForm):
     def validate_due(self, field):
         if field.data and field.data < date.today():
             raise ValidationError("The due date can't be in the past.")
+
+def clean_email(value):
+    """Remove spaces and use lower case, so 'Ada@Example.com ' matches 'ada@example.com'."""
+    return value.strip().lower() if value else value
+
+
+class RegistrationForm(FlaskForm):
+    email = StringField(
+        "Email",
+        filters=[clean_email],
+        validators=[
+            DataRequired(message="Please enter your email address."),
+            Email(message="That doesn't look like an email address."),
+            Length(max=120, message="Keep your email to 120 characters or fewer."),
+        ],
+    )
+    username = StringField(
+        "Username",
+        filters=[strip_text],
+        validators=[
+            DataRequired(message="Please choose a username."),
+            Length(max=30, message="Keep your username to 30 characters or fewer."),
+        ],
+    )
+    password = PasswordField(
+        "Password",
+        validators=[
+            DataRequired(message="Please choose a password."),
+            Length(min=8, max=128, message="Use between 8 and 128 characters."),
+        ],
+    )
+    confirm = PasswordField(
+        "Confirm password",
+        validators=[
+            DataRequired(message="Please type your password again."),
+            EqualTo("password", message="The two passwords don't match."),
+        ],
+    )
+    submit = SubmitField("Create account")
+
+    def validate_email(self, field):
+        if find_user_by_email(field.data) is not None:
+            raise ValidationError("An account with that email already exists.")
+
+
+class LoginForm(FlaskForm):
+    email = StringField(
+        "Email",
+        filters=[clean_email],
+        validators=[DataRequired(message="Please enter your email address.")],
+    )
+    password = PasswordField(
+        "Password",
+        validators=[DataRequired(message="Please enter your password.")],
+    )
+    submit = SubmitField("Log in")

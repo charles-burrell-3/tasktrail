@@ -1,7 +1,7 @@
 from sqlalchemy import func, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import selectinload
-
+from .models import Project, Task, User, db
 from .models import Project, Task, db
 
 
@@ -64,3 +64,14 @@ def update_task(task, title, status, priority, due):
 def delete_task(project, task):
     project.tasks.remove(task)  # "delete-orphan" deletes it from the database
     _save()
+
+def find_user_by_email(email):
+    return db.session.scalar(select(User).where(User.email == email))
+
+
+def add_user(email, username, password):
+    user = User(email=email, username=username)
+    user.set_password(password)
+    db.session.add(user)
+    _save()
+    return user
