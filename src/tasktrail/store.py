@@ -14,9 +14,14 @@ def _save():
         raise
 
 
-def list_projects():
-    """All the projects, oldest first, with their tasks loaded."""
-    stmt = select(Project).options(selectinload(Project.tasks)).order_by(Project.id)
+def list_projects(user):
+    """The user's own projects, oldest first, with their tasks loaded."""
+    stmt = (
+        select(Project)
+        .where(Project.user_id == user.id)
+        .options(selectinload(Project.tasks))
+        .order_by(Project.id)
+    )
     return db.session.scalars(stmt).all()
 
 

@@ -19,6 +19,7 @@ from .store import (
     update_task, find_user_by_email, add_user,
 )
 from .security import safe_next_url
+
 app = Flask(__name__)
 app.config["APP_NAME"] = "TaskTrail"
 app.config["SECRET_KEY"] = "dev-only-not-a-real-secret"
@@ -65,7 +66,7 @@ def about():
 @app.route("/projects")
 @login_required
 def project_list():
-    return render_template("projects.html", projects=list_projects())
+    return render_template("projects.html", projects=list_projects(current_user))
 
 
 @app.route("/projects/<int:project_id>")
@@ -186,7 +187,7 @@ def project_delete(project_id):
     )
 
 
-@app.route("/projects/<int:project_id>/tasks/<int:task_id>/delete",methods=["GET", "POST"],)
+@app.route("/projects/<int:project_id>/tasks/<int:task_id>/delete", methods=["GET", "POST"], )
 @login_required
 def task_delete(project_id, task_id):
     project = get_project_or_404(project_id)
@@ -234,6 +235,8 @@ def task_form_data(task):
         "priority": task.priority,
         "due": task.due_date,
     }
+
+
 @app.route("/register", methods=["GET", "POST"])
 def register():
     if current_user.is_authenticated:
