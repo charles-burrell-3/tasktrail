@@ -1,7 +1,7 @@
 from sqlalchemy import func, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import selectinload
-from .models import Project, Task, User, db
+from .models import Project, Task, User, db, Tag
 from .models import Project, Task, db
 
 
@@ -37,6 +37,22 @@ def update_project(project, name, description):
     project.description = description
     _save()
 
+def get_or_create_tag(user, name):
+    """Find one of this user's tags by name, or make it. The caller commits."""
+    stmt = select(Tag).where(Tag.user_id == user.id, Tag.name == name)
+    tag = db.session.scalar(stmt)
+    if tag is None:
+        tag = Tag(name=name, user_id=user.id)
+        db.session.add(tag)
+    return tag
+
+
+def add_tag_to_task(task, name):
+    """Attach a tag to a task. The tag always belongs to the task's owner."""
+    tag = get_or_create_tag(task.project.user, name)
+    if tag not in task.tags:
+        task.tags.append(tag)
+    _save()
 
 def delete_project(project):
     db.session.delete(project)  # the cascade deletes its tasks too
