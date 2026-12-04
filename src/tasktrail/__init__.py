@@ -3,7 +3,7 @@ from flask import Flask, render_template, flash, redirect, url_for, request
 from flask_migrate import Migrate
 from flask_wtf import CSRFProtect
 from sqlalchemy import select
-from flask_login import LoginManager, current_user, login_user, logout_user
+from flask_login import LoginManager, current_user, login_user, logout_user, login_required
 from .forms import NewTaskForm, ProjectForm, TaskForm
 from .models import Project, Task, db, User
 from .sample_data import PROJECTS
@@ -18,7 +18,7 @@ from .store import (
     update_project,
     update_task, find_user_by_email, add_user,
 )
-
+from .security import safe_next_url
 app = Flask(__name__)
 app.config["APP_NAME"] = "TaskTrail"
 app.config["SECRET_KEY"] = "dev-only-not-a-real-secret"
@@ -31,6 +31,7 @@ migrate = Migrate(app, db, render_as_batch=True)
 
 login_manager = LoginManager()
 login_manager.login_view = "login"
+login_manager.login_message = "Please log in to see that page."
 login_manager.login_message_category = "info"
 login_manager.init_app(app)
 
@@ -62,17 +63,20 @@ def about():
 
 
 @app.route("/projects")
+@login_required
 def project_list():
     return render_template("projects.html", projects=list_projects())
 
 
 @app.route("/projects/<int:project_id>")
+@login_required
 def project_detail(project_id):
     project = get_project_or_404(project_id)
     return render_template("project_detail.html", project=project)
 
 
 @app.route("/projects/new", methods=["GET", "POST"])
+@login_required
 def project_new():
     form = ProjectForm()
 
@@ -90,6 +94,7 @@ def project_new():
 
 
 @app.route("/projects/<int:project_id>/tasks/new", methods=["GET", "POST"])
+@login_required
 def task_new(project_id):
     project = get_project_or_404(project_id)
     form = NewTaskForm()
@@ -115,6 +120,7 @@ def task_new(project_id):
 
 
 @app.route("/projects/<int:project_id>/edit", methods=["GET", "POST"])
+@login_required
 def project_edit(project_id):
     project = get_project_or_404(project_id)
     form = ProjectForm(obj=project)
@@ -134,6 +140,7 @@ def project_edit(project_id):
 
 
 @app.route("/projects/<int:project_id>/tasks/<int:task_id>/edit", methods=["GET", "POST"], )
+@login_required
 def task_edit(project_id, task_id):
     project = get_project_or_404(project_id)
     task = get_task_or_404(project, task_id)
@@ -161,6 +168,7 @@ def task_edit(project_id, task_id):
 
 
 @app.route("/projects/<int:project_id>/delete", methods=["GET", "POST"])
+@login_required
 def project_delete(project_id):
     project = get_project_or_404(project_id)
 
@@ -178,10 +186,8 @@ def project_delete(project_id):
     )
 
 
-@app.route(
-    "/projects/<int:project_id>/tasks/<int:task_id>/delete",
-    methods=["GET", "POST"],
-)
+@app.route("/projects/<int:project_id>/tasks/<int:task_id>/delete",methods=["GET", "POST"],)
+@login_required
 def task_delete(project_id, task_id):
     project = get_project_or_404(project_id)
     task = get_task_or_404(project, task_id)
@@ -256,7 +262,8 @@ def login():
         if user is not None and user.check_password(form.password.data):
             login_user(user)
             flash(f"Welcome back, {user.username}!", "success")
-            return redirect(url_for("project_list"))
+            next_url = safe_next_url(request.args.get("next"))
+            return redirect(next_url or url_for("project_list"))
         flash("Incorrect email or password.", "danger")
 
     return render_template("login.html", form=form)
