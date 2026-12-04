@@ -1,8 +1,8 @@
 from sqlalchemy import func, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import selectinload
-from .models import Project, Task, User, db, Tag
 from .models import Project, Task, db
+from .models import User, Tag
 
 
 def _save():
