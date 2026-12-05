@@ -3,6 +3,7 @@ import pytest
 from tasktrail import create_app
 from tasktrail.models import db
 from tasktrail.store import add_user
+from tasktrail.store import add_project, add_task
 
 
 @pytest.fixture
@@ -44,4 +45,29 @@ def logged_in_client(client, user):
         data={"email": "ada@example.com", "password": TEST_PASSWORD},
     )
     assert response.status_code == 302  # a redirect means the login worked
+    return client
+
+
+@pytest.fixture
+def project(user):
+    """A project owned by `user` (ada)."""
+    return add_project(user, "Learn Flask", "Build TaskTrail from scratch")
+
+
+@pytest.fixture
+def task(project):
+    """A task inside `project`."""
+    return add_task(project, "Write tests", "todo", 2, None)
+
+
+@pytest.fixture
+def other_client(app):
+    """A second, separate client, logged in as a different user (grace)."""
+    add_user("grace@example.com", "grace", TEST_PASSWORD)
+    client = app.test_client()
+    response = client.post(
+        "/login",
+        data={"email": "grace@example.com", "password": TEST_PASSWORD},
+    )
+    assert response.status_code == 302
     return client
