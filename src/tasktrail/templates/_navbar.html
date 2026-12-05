@@ -8,7 +8,7 @@
     <div class="collapse navbar-collapse" id="nav">
       <ul class="navbar-nav me-auto">
         <li class="nav-item">
-          <a class="nav-link" href="{{ url_for('project_list') }}">Projects</a>
+          <a class="nav-link" href="{{ url_for('projects.index') }}">Projects</a>
         </li>
         <li class="nav-item">
           <a class="nav-link" href="{{ url_for('main.about') }}">About</a>
@@ -22,7 +22,7 @@
             </span>
           </li>
           <li class="nav-item">
-            <form method="post" action="{{ url_for('logout') }}" class="d-inline">
+            <form method="post" action="{{ url_for('auth.logout') }}" class="d-inline">
               <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
               <button type="submit" class="btn btn-outline-secondary btn-sm">
                 Log out
@@ -31,10 +31,10 @@
           </li>
         {% else %}
           <li class="nav-item">
-            <a class="nav-link" href="{{ url_for('login') }}">Log in</a>
+            <a class="nav-link" href="{{ url_for('auth.login') }}">Log in</a>
           </li>
           <li class="nav-item">
-            <a class="btn btn-primary btn-sm" href="{{ url_for('register') }}">
+            <a class="btn btn-primary btn-sm" href="{{ url_for('auth.register') }}">
               Register
             </a>
           </li>

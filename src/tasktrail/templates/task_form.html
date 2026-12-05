@@ -17,6 +17,6 @@
 
     {{ form.submit(class="btn btn-primary") }}
     <a class="btn btn-outline-secondary"
-       href="{{ url_for('project_detail', project_id=project.id) }}">Cancel</a>
+       href="{{ url_for('projects.detail', project_id=project.id) }}">Cancel</a>
   </form>
 {% endblock %}

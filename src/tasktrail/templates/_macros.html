@@ -18,9 +18,9 @@
     <td>{{ task.due_date or "—" }}</td>
     <td class="text-end">
       <a class="btn btn-sm btn-outline-secondary"
-         href="{{ url_for('task_edit', project_id=project.id, task_id=task.id) }}">Edit</a>
+         href="{{ url_for('tasks.edit', project_id=project.id, task_id=task.id) }}">Edit</a>
       <a class="btn btn-sm btn-outline-danger"
-         href="{{ url_for('task_delete', project_id=project.id, task_id=task.id) }}">Delete</a>
+         href="{{ url_for('tasks.delete', project_id=project.id, task_id=task.id) }}">Delete</a>
     </td>
   </tr>
 {% endmacro %}
