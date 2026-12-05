@@ -24,11 +24,11 @@ install:
 	uv add --dev pytest
 	uv add --dev pytest-coverage
 check:
-	uv run verify_env.py --stage 73
+	uv run verify_env.py --stage 7 --usingcode False
 run:
 	uv run flask --app tasktrail --debug run --port 8000
 routes:
-	uv run flask --app tasktrail routes
+	uv run flask --app tasktrail routes --sort rule
 seed:
 	uv run flask --app tasktrail seed
 upgrade:
