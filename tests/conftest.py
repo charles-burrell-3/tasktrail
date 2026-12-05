@@ -2,6 +2,7 @@ import pytest
 
 from tasktrail import create_app
 from tasktrail.models import db
+from tasktrail.store import add_user
 
 
 @pytest.fixture
@@ -24,3 +25,23 @@ def app():
 def client(app):
     """A pretend browser that talks to the app."""
     return app.test_client()
+
+
+TEST_PASSWORD = "a-long-test-password"
+
+
+@pytest.fixture
+def user(app):
+    """A user who already has an account."""
+    return add_user("ada@example.com", "ada", TEST_PASSWORD)
+
+
+@pytest.fixture
+def logged_in_client(client, user):
+    """A client that has already logged in as `user`."""
+    response = client.post(
+        "/login",
+        data={"email": "ada@example.com", "password": TEST_PASSWORD},
+    )
+    assert response.status_code == 302  # a redirect means the login worked
+    return client
