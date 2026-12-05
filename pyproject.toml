@@ -32,16 +32,22 @@ extend-exclude = ["tests", "hello.py", "verify_env.py"]
 [dependency-groups]
 dev = [
     "coverage>=7.17.4",
+    "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "pytest-coverage>=0.0",
     "ruff>=0.17.6",
 ]
 
 [tool.coverage.run]
-omit = ["*/tests/*", "*/__init__.py"]
+omit = ["*/tests/*", "*/__init__.py", "*/sample_data.py", "*/seed.py"]
 
 [tool.coverage.report]
-fail_under = 0
+fail_under = 0 # TEMPORARY: lowered from 80 while the dashboard tests are written. Restore to 80.
+show_missing = true
+skip_covered = true
+exclude_also = [
+    "if __name__ == .__main__.:",
+]
 exclude_lines = [
     "pragma: no cover",
     "if __name__ == .__main__.:"
