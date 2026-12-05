@@ -1,19 +1,29 @@
+import os
+
 import click
 from flask import Flask, render_template
 
 from .blueprints import auth, main, projects, tasks
+from .config import configs
 from .extensions import csrf, login_manager, migrate
 from .models import db
 from .seed import seed
 
 
-def create_app():
-    app = Flask(__name__)
+def create_app(config_name=None):
+    config_name = config_name or os.environ.get("TASKTRAIL_ENV", "development")
+    if config_name not in configs:
+        raise ValueError(
+            f"Unknown config {config_name!r}. Choose one of: {', '.join(configs)}"
+        )
 
-    app.config["APP_NAME"] = "TaskTrail"
-    app.config["SECRET_KEY"] = "dev-only-not-a-real-secret"
-    app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
-    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///tasktrail.db"
+    app = Flask(__name__)
+    app.config.from_object(configs[config_name])
+
+    if not app.config["SECRET_KEY"]:
+        raise RuntimeError(
+            "SECRET_KEY is not set. Copy .env.example to .env and fill it in."
+        )
 
     # Attach the extensions to *this* app
     db.init_app(app)
