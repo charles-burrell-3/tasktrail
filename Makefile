@@ -13,7 +13,7 @@ update:
 hello:
 	uv run hello.py
 lint:
-	uv run ruff check
+	uv run ruff check --fix
 test:
 	uv run pytest --cov-report=html --cov=src
 	open htmlcov/index.html

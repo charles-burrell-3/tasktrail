@@ -2,8 +2,7 @@ import pytest
 
 from tasktrail import create_app
 from tasktrail.models import db
-from tasktrail.store import add_user
-from tasktrail.store import add_project, add_task
+from tasktrail.store import add_project, add_task, add_user
 
 
 @pytest.fixture

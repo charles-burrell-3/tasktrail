@@ -27,7 +27,12 @@ build-backend = "hatchling.build"
 
 
 [tool.ruff]
-extend-exclude = ["tests", "hello.py", "verify_env.py"]
+line-length = 88
+src = ["src", "tests"]
+extend-exclude = ["hello.py", "verify_env.py", "migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
 
 [dependency-groups]
 dev = [
