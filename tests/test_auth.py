@@ -124,6 +124,7 @@ def test_a_failed_login_gives_the_same_message(client, user, email, password):
     assert "Incorrect email or password." in page_text(response)
     assert client.get("/projects").status_code == 302  # still logged out
 
+
 def test_visiting_a_private_page_remembers_where_you_were_going(client):
     response = client.get("/projects")
 
@@ -146,6 +147,7 @@ def test_login_never_redirects_to_another_website(client, user, bad_next):
 
     assert response.status_code == 302
     assert response.headers["Location"] == "/projects"  # the safe default
+
 
 def test_a_logged_in_user_is_sent_away_from_the_login_page(logged_in_client):
     response = logged_in_client.get("/login")
