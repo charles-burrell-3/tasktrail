@@ -36,6 +36,7 @@ These passwords are public. Never use anything like them on a real site.
 
 ## Getting started
 
+*"After installing, run `make hooks` once to turn on the pre-commit test check."*
 1. Install the dependencies: `uv sync`
 2. Build the database: `make upgrade`
 3. Load the sample data: `make seed`
@@ -51,7 +52,7 @@ Charles Burrell
 - GitHub: [charles-burrell-3](https://github.com/charles-burrell-3)
 
 ## Installation
-The following details how to install all of the prerequisites for this project:
+The following details how to install all the prerequisites for this project:
 * [Python](https://www.python.org/) (3.13)
 * [Make](https://www.gnu.org/software/make/)
 * [Git Command Line Client](https://git-scm.com/downloads)
@@ -145,3 +146,4 @@ choco install uv -y
 | `seed`      | Creates and populates database                             |
 | `upgrade`   | Applies upgrades to the DB                                 |
 | `downgrade` | Applies downgrades to the DB                               |
+| `hooks`     | Installs the GitHub precommit hooks                        |

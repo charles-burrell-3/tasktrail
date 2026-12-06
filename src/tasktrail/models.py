@@ -1,15 +1,19 @@
 import sqlite3
 from datetime import date, datetime
+
 from flask_login import UserMixin
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import (
     CheckConstraint,
+    Column,
     ForeignKey,
     MetaData,
     String,
+    Table,
     Text,
+    UniqueConstraint,
     event,
-    func, Column, Table, UniqueConstraint,
+    func,
 )
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
@@ -122,9 +126,11 @@ class Task(db.Model):
     due_date: Mapped[date | None]
     completed_at: Mapped[datetime | None]
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
-    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"))
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id",
+                                                       ondelete="CASCADE"))
     project: Mapped["Project"] = relationship(back_populates="tasks")
-    tags: Mapped[list["Tag"]] = relationship(secondary=task_tags, back_populates="tasks",
+    tags: Mapped[list["Tag"]] = relationship(secondary=task_tags,
+                                             back_populates="tasks",
                                              order_by="Tag.name")
 
     def __repr__(self):
@@ -139,7 +145,8 @@ class Tag(db.Model):
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id",
+                                                    ondelete="CASCADE"))
     name: Mapped[str] = mapped_column(String(30))
     user: Mapped["User"] = relationship(back_populates="tags")
 

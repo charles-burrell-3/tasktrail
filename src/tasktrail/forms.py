@@ -4,23 +4,21 @@ from flask_wtf import FlaskForm
 from wtforms import (
     DateField,
     IntegerField,
+    PasswordField,
     SelectField,
     StringField,
     SubmitField,
     TextAreaField,
 )
-from wtforms import PasswordField
 from wtforms.validators import (
     DataRequired,
+    Email,
+    EqualTo,
     InputRequired,
     Length,
     NumberRange,
     Optional,
     ValidationError,
-)
-from wtforms.validators import (
-    Email,
-    EqualTo,
 )
 
 from .store import find_user_by_email
@@ -89,7 +87,9 @@ class NewTaskForm(TaskForm):
             raise ValidationError("The due date can't be in the past.")
 
 def clean_email(value):
-    """Remove spaces and use lower case, so 'Ada@Example.com ' matches 'ada@example.com'."""
+    """
+    Remove spaces and use lower case, so 'Ada@Example.com ' matches 'ada@example.com'.
+    """
     return value.strip().lower() if value else value
 
 

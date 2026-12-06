@@ -3,17 +3,17 @@ SHELL := powershell.exe
 .SHELLFLAGS := -NoProfile -Command
 endif
 
-.PHONY: help hello update install lint test coverage run check routes seed upgrade downgrade
+.PHONY: help hello update install lint test coverage run check routes seed upgrade downgrade hooks
 
 help:
-	@echo Targets are help,hello,update,install,lint,test,coverage,run,check,routes,seed,upgrade,downgrade
+	@echo Targets are help,hello,update,install,lint,test,coverage,run,check,routes,seed,upgrade,downgrade,hooks
 update:
 	uv lock
 	uv sync
 hello:
 	uv run hello.py
 lint:
-	uv run ruff check
+	uv run ruff check --fix
 test:
 	uv run pytest --cov-report=html --cov=src
 	open htmlcov/index.html
@@ -24,7 +24,7 @@ install:
 	uv add --dev pytest
 	uv add --dev pytest-coverage
 check:
-	uv run verify_env.py --stage 7 --usingcode False
+	uv run verify_env.py --stage 9 --usingcode False
 run:
 	uv run flask --app tasktrail --debug run --port 8000
 routes:
@@ -35,3 +35,5 @@ upgrade:
 	uv run flask --app tasktrail db upgrade
 downgrade:
 	uv run flask --app tasktrail db downgrade
+hooks:
+	uv run pre-commit install
