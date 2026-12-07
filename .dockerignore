@@ -23,3 +23,5 @@ instance
 # Not needed to run the app
 tests
 docs
+compose*.yaml
+Dockerfile

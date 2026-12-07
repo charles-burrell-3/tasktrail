@@ -132,23 +132,23 @@ choco install uv -y
 
 ## Make Targets
 
-| Command        | Purpose                                                        |
-|----------------|----------------------------------------------------------------|
-| `help`         | Prints out all available targets                               |
-| `update`       | Locks any newly added dependencies and syncs them              |
-| `hello`        | Runs the initial `hello.py` test script                        |
-| `lint`         | Checks source code files for correct syntax and bug smells     |
-| `install`      | Installs all required Python dependencies                      |
-| `test`         | Runs all tests  and opens test coverage report                 |
-| `coverage`     | Opens the coverage report (when coverage has failed)           |
-| `run`          | Runs the local dev server                                      |
-| `routes`       | Prints out all of the available routes                         |
-| `seed`         | Creates and populates database                                 |
-| `upgrade`      | Applies upgrades to the DB                                     |
-| `downgrade`    | Applies downgrades to the DB                                   |
-| `hooks`        | Installs the GitHub precommit hooks                            |
-| `docker-build` | Builds the Docker image and container for this application     |
-| `docker-run`   | Runs the Docker image and container for this application       |
-| `docker-dev`   | Starts the app in debug mode                                   |
-| `docker-logs`  | Tails the logs for the docker started using `docker-dev` above |
-| `docker-shell` | Opens a shell to the running dev docker instance               |
+| Command     | Purpose                                                                         |
+|-------------|---------------------------------------------------------------------------------|
+| `help`      | Prints out all available targets                                                |
+| `update`    | Locks any newly added dependencies and syncs them                               |
+| `hello`     | Runs the initial `hello.py` test script                                         |
+| `lint`      | Checks source code files for correct syntax and bug smells                      |
+| `install`   | Installs all required Python dependencies                                       |
+| `test`      | Runs all tests  and opens test coverage report                                  |
+| `coverage`  | Opens the coverage report (when coverage has failed)                            |
+| `run`       | Runs the local dev server                                                       |
+| `routes`    | Prints out all of the available routes                                          |
+| `seed`      | Creates and populates database                                                  |
+| `upgrade`   | Applies upgrades to the DB                                                      |
+| `downgrade` | Applies downgrades to the DB                                                    |
+| `hooks`     | Installs the GitHub precommit hooks                                             |
+| `up`        | Builds and runs the Docker image and container for this application             |
+| `up-dev`    | Builds and runs the Docker image and container for this application in DEV mode |
+| `logs`      | Tails the logs for the Docker started using `docker-dev` above                  |
+| `shell`     | Opens a shell to the running dev Docker instance                                |
+| `down`      | Stops running Docker instances                                                  |
