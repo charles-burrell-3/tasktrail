@@ -3,10 +3,12 @@ SHELL := powershell.exe
 .SHELLFLAGS := -NoProfile -Command
 endif
 
-.PHONY: help hello update install lint test coverage run check routes seed upgrade downgrade hooks up up-dev down logs shell
+.PHONY: help hello update install lint test coverage run check routes seed upgrade downgrade hooks \
+	up up-dev down logs shell docker-stop docker-clean docker-clean-all
 
 help:
-	@echo Targets are help,hello,update,install,lint,test,coverage,run,check,routes,seed,upgrade,downgrade,hooks,up,up-dev,down,logs,shell
+	@echo Targets are help,hello,update,install,lint,test,coverage,run,check,routes,seed,upgrade,\
+	downgrade,hooks,up,up-dev,down,logs,shell,docker-clean,docker-stop,docker-clean-all
 update:
 	uv lock
 	uv sync
@@ -47,3 +49,13 @@ logs:
 	docker compose logs -f web
 shell:
 	docker compose exec web sh
+docker-stop:
+	docker compose -f compose.yaml -f compose.dev.yaml stop
+docker-clean:
+	docker compose -f compose.yaml -f compose.dev.yaml down --remove-orphans
+	-docker container prune -f --filter "label=com.docker.compose.project=tasktrail"
+	-docker rm -f tasktrail-web tasktrail-dev broken-cmd broken-env broken-port
+	-docker rmi tasktrail
+	docker image prune -f
+docker-clean-all: docker-clean
+	docker builder prune -f
