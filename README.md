@@ -132,18 +132,19 @@ choco install uv -y
 
 ## Make Targets
 
-| Command     | Purpose                                                    |
-|-------------|------------------------------------------------------------|
-| `help`      | Prints out all available targets                           |
-| `update`    | Locks any newly added dependencies and syncs them          |
-| `hello`     | Runs the initial `hello.py` test script                    |
-| `lint`      | Checks source code files for correct syntax and bug smells |
-| `install`   | Installs all required Python dependencies                  |
-| `test`      | Runs all tests  and opens test coverage report             |
-| `coverage`  | Opens the coverage report (when coverage has failed)       |
-| `run`       | Runs the local dev server                                  |
-| `routes`    | Prints out all of the available routes                     |
-| `seed`      | Creates and populates database                             |
-| `upgrade`   | Applies upgrades to the DB                                 |
-| `downgrade` | Applies downgrades to the DB                               |
-| `hooks`     | Installs the GitHub precommit hooks                        |
+| Command      | Purpose                                                             |
+|--------------|---------------------------------------------------------------------|
+| `help`       | Prints out all available targets                                    |
+| `update`     | Locks any newly added dependencies and syncs them                   |
+| `hello`      | Runs the initial `hello.py` test script                             |
+| `lint`       | Checks source code files for correct syntax and bug smells          |
+| `install`    | Installs all required Python dependencies                           |
+| `test`       | Runs all tests  and opens test coverage report                      |
+| `coverage`   | Opens the coverage report (when coverage has failed)                |
+| `run`        | Runs the local dev server                                           |
+| `routes`     | Prints out all of the available routes                              |
+| `seed`       | Creates and populates database                                      |
+| `upgrade`    | Applies upgrades to the DB                                          |
+| `downgrade`  | Applies downgrades to the DB                                        |
+| `hooks`      | Installs the GitHub precommit hooks                                 |
+| `docker-run` | Builds and runs the Docker image and container for this application |

@@ -3,10 +3,10 @@ SHELL := powershell.exe
 .SHELLFLAGS := -NoProfile -Command
 endif
 
-.PHONY: help hello update install lint test coverage run check routes seed upgrade downgrade hooks
+.PHONY: help hello update install lint test coverage run check routes seed upgrade downgrade hooks docker-build docker-run
 
 help:
-	@echo Targets are help,hello,update,install,lint,test,coverage,run,check,routes,seed,upgrade,downgrade,hooks
+	@echo Targets are help,hello,update,install,lint,test,coverage,run,check,routes,seed,upgrade,downgrade,hooks,docker-build,docker-run
 update:
 	uv lock
 	uv sync
@@ -37,3 +37,7 @@ downgrade:
 	uv run flask --app tasktrail db downgrade
 hooks:
 	uv run pre-commit install
+docker-build:
+	docker build -t tasktrail .
+docker-run: docker-build
+	docker run --rm --name tasktrail-web -p 8000:8000 --env-file .env tasktrail
