@@ -4,11 +4,13 @@ SHELL := powershell.exe
 endif
 
 .PHONY: help hello update install lint test coverage run check routes seed upgrade downgrade hooks \
-	up up-dev down logs shell docker-stop docker-clean docker-clean-all psql
+	up up-dev down logs shell docker-stop docker-clean docker-clean-all psql docker-seed \
+	docker-reset-data docker-upgrade
 
 help:
 	@echo Targets are help,hello,update,install,lint,test,coverage,run,check,routes,seed,upgrade,\
-	downgrade,hooks,up,up-dev,down,logs,shell,docker-clean,docker-stop,docker-clean-all,psql
+	downgrade,hooks,up,up-dev,down,logs,shell,docker-clean,docker-stop,docker-clean-all,psql, \
+	docker-seed,docker-reset-data,docker-upgrade
 update:
 	uv lock
 	uv sync
@@ -64,3 +66,14 @@ docker-clean-all: docker-clean
 	docker builder prune -f
 psql:
 	docker compose exec db psql -U tasktrail -d tasktrail
+	docker-upgrade:
+	docker compose run --rm web flask --app tasktrail db upgrade
+docker-upgrade:
+	docker compose run --rm web flask --app tasktrail db upgrade
+docker-seed:
+	docker compose run --rm web flask --app tasktrail seed
+docker-reset-data:
+	docker compose down -v
+	docker compose up -d --build
+	docker compose run --rm web flask --app tasktrail db upgrade
+	docker compose run --rm web flask --app tasktrail seed
