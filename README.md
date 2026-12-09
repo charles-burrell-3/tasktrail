@@ -132,18 +132,31 @@ choco install uv -y
 
 ## Make Targets
 
-| Command     | Purpose                                                    |
-|-------------|------------------------------------------------------------|
-| `help`      | Prints out all available targets                           |
-| `update`    | Locks any newly added dependencies and syncs them          |
-| `hello`     | Runs the initial `hello.py` test script                    |
-| `lint`      | Checks source code files for correct syntax and bug smells |
-| `install`   | Installs all required Python dependencies                  |
-| `test`      | Runs all tests  and opens test coverage report             |
-| `coverage`  | Opens the coverage report (when coverage has failed)       |
-| `run`       | Runs the local dev server                                  |
-| `routes`    | Prints out all of the available routes                     |
-| `seed`      | Creates and populates database                             |
-| `upgrade`   | Applies upgrades to the DB                                 |
-| `downgrade` | Applies downgrades to the DB                               |
-| `hooks`     | Installs the GitHub precommit hooks                        |
+| Command             | Purpose                                                                                                  |
+|---------------------|----------------------------------------------------------------------------------------------------------|
+| `help`              | Prints out all available targets                                                                         |
+| `update`            | Locks any newly added dependencies and syncs them                                                        |
+| `hello`             | Runs the initial `hello.py` test script                                                                  |
+| `lint`              | Checks source code files for correct syntax and bug smells                                               |
+| `install`           | Installs all required Python dependencies                                                                |
+| `test`              | Runs all tests  and opens test coverage report                                                           |
+| `coverage`          | Opens the coverage report (when coverage has failed)                                                     |
+| `run`               | Runs the local dev server                                                                                |
+| `routes`            | Prints out all of the available routes                                                                   |
+| `seed`              | Creates and populates database                                                                           |
+| `upgrade`           | Applies upgrades to the DB                                                                               |
+| `downgrade`         | Applies downgrades to the DB                                                                             |
+| `hooks`             | Installs the GitHub precommit hooks                                                                      |
+| `up`                | Builds and runs the Docker image and container for this application                                      |
+| `up-dev`            | Builds and runs the Docker image and container for this application in DEV mode                          |
+| `logs`              | Tails the logs for the Docker started using `docker-dev` above                                           |
+| `shell`             | Opens a shell to the running dev Docker instance                                                         |
+| `down`              | Stops running Docker instances                                                                           |
+| `docker-stop`       | Stop the app's containers, but keep them (and their data) so they can be started again                   |
+| `docker-clean`      | Removes the project's containers and network, and the tasktrail image while keeping any database volumes |
+| `docker-clean-all`  | `docker-clean` plus removes database volumes                                                             |
+| `psql`              | Starts a Docker Container with PostGres                                                                  |
+| `docker-upgrade`    | Applies any migrations that haven't run yet                                                              | No                      |
+| `docker-seed`       | Wipes the app's sample data and reloads it (the seed command deletes users and recreates them)           | **Yes**, the app's data |
+| `docker-reset-data` | Deletes the volume, restarts everything, then runs the migrations and the seed                           | **Yes**, everything     |
+                                                                               |

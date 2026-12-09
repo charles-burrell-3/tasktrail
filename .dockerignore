@@ -1,0 +1,27 @@
+# Secrets: never in an image
+.env
+.env.*
+
+# Version control and editor files
+.git
+.gitignore
+.vscode
+
+# Local environments and caches
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+.coverage
+htmlcov
+
+# Local databases
+*.db
+instance
+
+# Not needed to run the app
+tests
+docs
+compose*.yaml
+Dockerfile
