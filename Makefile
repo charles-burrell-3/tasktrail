@@ -28,7 +28,7 @@ install:
 	uv add --dev pytest
 	uv add --dev pytest-coverage
 check:
-	uv run verify_env.py --stage 9 --usingcode False
+	uv run verify_env.py --stage 10 --usingcode False
 run:
 	uv run flask --app tasktrail --debug run --port 8000
 routes:
