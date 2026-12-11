@@ -152,6 +152,7 @@ choco install uv -y
 | `logs`              | Tails the logs for the Docker started using `docker-dev` above                                           |
 | `shell`             | Opens a shell to the running dev Docker instance                                                         |
 | `down`              | Stops running Docker instances                                                                           |
+| `docker-build`      | Builds the docker image                                                                                  |
 | `docker-stop`       | Stop the app's containers, but keep them (and their data) so they can be started again                   |
 | `docker-clean`      | Removes the project's containers and network, and the tasktrail image while keeping any database volumes |
 | `docker-clean-all`  | `docker-clean` plus removes database volumes                                                             |

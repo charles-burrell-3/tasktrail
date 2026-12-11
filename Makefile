@@ -5,12 +5,12 @@ endif
 
 .PHONY: help hello update install lint test coverage run check routes seed upgrade downgrade hooks \
 	up up-dev down logs shell docker-stop docker-clean docker-clean-all psql docker-seed \
-	docker-reset-data docker-upgrade
+	docker-reset-data docker-upgrade docker-build
 
 help:
 	@echo Targets are help,hello,update,install,lint,test,coverage,run,check,routes,seed,upgrade,\
 	downgrade,hooks,up,up-dev,down,logs,shell,docker-clean,docker-stop,docker-clean-all,psql, \
-	docker-seed,docker-reset-data,docker-upgrade
+	docker-seed,docker-reset-data,docker-upgrade,docker-build
 update:
 	uv lock
 	uv sync
@@ -51,6 +51,8 @@ logs:
 	docker compose logs -f web
 shell:
 	docker compose exec web sh
+docker-build:
+	docker build -t tasktrail .
 docker-stop:
 	docker compose -f compose.yaml -f compose.dev.yaml stop
 docker-clean:
