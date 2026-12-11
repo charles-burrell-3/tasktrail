@@ -21,6 +21,7 @@
 |---------------------------------------|-------------------------------------------|
 | `appengine.googleapis.com`            | App Engine Admin API                      |
 | `appenginereporting.googleapis.com`   | App Engine                                |
+| `artifactregistry.googleapis.com`     |                                           |
 | `bigquery.googleapis.com`             | BigQuery API                              |
 | `bigquerystorage.googleapis.com`      | BigQuery Storage API                      |
 | `billingbudgets.googleapis.com`       | Cloud Billing Budget API                  |
@@ -37,6 +38,7 @@
 | `identitytoolkit.googleapis.com`      | Identity Toolkit API                      |
 | `logging.googleapis.com`              | Cloud Logging API                         |
 | `monitoring.googleapis.com`           | Cloud Monitoring API                      |
+| `run.googleapis.com`                  |                                           |
 | `securetoken.googleapis.com`          | Token Service API                         |
 | `servicemanagement.googleapis.com`    | Service Management API                    |
 | `serviceusage.googleapis.com`         | Service Usage API                         |

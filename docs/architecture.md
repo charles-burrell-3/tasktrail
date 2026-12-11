@@ -28,3 +28,12 @@ D. ...
 
 - Why the app has its own service account: ...
 - Why secrets are not in the image: ...
+
+## Image and service settings
+
+- Images live in Artifact Registry, repository `tasktrail`, in my region
+- Cloud Run listens on port 8000, so the service sets the port explicitly
+- Public access: `allUsers` gets the Invoker role on this one service
+- Maximum instances: 1 for the course, to limit cost
+- Instances are stateless, so data lives in Cloud SQL and secrets come from the environment
+- Images will be tagged with the Git commit, not `latest`
