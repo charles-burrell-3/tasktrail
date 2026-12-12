@@ -39,6 +39,7 @@
 | `logging.googleapis.com`              | Cloud Logging API                         |
 | `monitoring.googleapis.com`           | Cloud Monitoring API                      |
 | `run.googleapis.com`                  |                                           |
+| `secretmanager.googleapis.com`        |                                           |
 | `securetoken.googleapis.com`          | Token Service API                         |
 | `servicemanagement.googleapis.com`    | Service Management API                    |
 | `serviceusage.googleapis.com`         | Service Usage API                         |
