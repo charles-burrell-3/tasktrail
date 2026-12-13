@@ -150,6 +150,20 @@ def stage_10():
 
 
 def stage_11():
+    ok, _ = run(["gcloud", "--version"])
+    check("Google Cloud CLI installed", ok,
+          "Install gcloud (Lesson 11.2 and Appendix B)")
+    ok, out = run(["gcloud", "auth", "list",
+                   "--filter=status:ACTIVE", "--format=value(account)"])
+    check("gcloud signed in", ok and bool(out.strip()),
+          "Run: gcloud auth login")
+    ok, out = run(["gcloud", "config", "get-value", "project"])
+    check("gcloud default project set", ok and bool(out.strip())
+          and "unset" not in out.lower(),
+          "Run: gcloud config set project YOUR_PROJECT_ID")
+
+
+def stage_12():
     ok, _ = run(["terraform", "version"])
     check("Terraform installed", ok,
           "Install Terraform with your package manager (Appendix B)")
@@ -157,7 +171,7 @@ def stage_11():
 
 STAGES = {0: stage_0, 1: stage_1, 2: stage_2, 4: stage_4, 5: stage_5,
           6: stage_6, 7: stage_7, 8: stage_8, 9: stage_9, 10: stage_10,
-          11: stage_11}
+          11: stage_11, 12: stage_12}
 
 
 def main():

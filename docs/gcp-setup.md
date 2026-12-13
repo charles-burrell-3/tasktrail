@@ -2,13 +2,14 @@
 
 ## Done by hand
 
-| Date        | What                                                                            | Why it can't be automated                        |
-|-------------|---------------------------------------------------------------------------------|--------------------------------------------------|
-| 2026-12-11  | Created a billing account                                                       | It's my payment details                          |
-| 2026-12-11  | Created the project `<project ID>` and linked billing                           | Terraform needs a project to exist               |
-| 2026-12-11  | Created a budget alert: 20 USD, alerts at 50%, 90% and 100%                     | I wanted it in place before anything costs money |
-| 2026-12-11  | Installed `gcloud` and signed in (twice)                                        | The tools need credentials to start              |
-| 2026-12-11  | Enabled `serviceusage.googleapis.com` and `cloudresourcemanager.googleapis.com` | Terraform needs them to enable other APIs        |
+| Date       | What                                                                              | Why it can't be automated                                                 |
+|------------|-----------------------------------------------------------------------------------|---------------------------------------------------------------------------|
+| 2026-12-11 | Created a billing account                                                         | It's my payment details                                                   |
+| 2026-12-11 | Created the project `<project ID>` and linked billing                             | Terraform needs a project to exist                                        |
+| 2026-12-11 | Created a budget alert: 20 USD, alerts at 50%, 90% and 100%                       | I wanted it in place before anything costs money                          |
+| 2026-12-11 | Installed `gcloud` and signed in (twice)                                          | The tools need credentials to start                                       |
+| 2026-12-11 | Enabled `serviceusage.googleapis.com` and `cloudresourcemanager.googleapis.com`   | Terraform needs them to enable other APIs                                 |
+| 2026-12-12 | Created the state bucket (uniform access, public access prevented, versioning on) | Terraform needs somewhere to keep its state before it can create anything |
 
 ## Choices
 
@@ -49,3 +50,13 @@
 | `storage-component.googleapis.com`    | Cloud Storage                             |
 | `telemetry.googleapis.com`            | Telemetry API                             |
 | `testing.googleapis.com`              | Cloud Testing API                         |
+
+## What Terraform will create (Module 12)
+
+- APIs: Artifact Registry, Cloud Run, Cloud SQL Admin, Secret Manager
+- Service accounts: tasktrail-run, tasktrail-build, with roles from `iam-plan.md`
+- An Artifact Registry repository
+- A Cloud SQL instance, a database and a user
+- Two secrets, with their access rules
+- A Cloud Run service, public, on port 8000
+- A Cloud Build trigger on pushes to `main`
