@@ -13,4 +13,4 @@ instance/
 *.sqlite3
 *.testdb
 .env
-*.local.md
+*local.md
