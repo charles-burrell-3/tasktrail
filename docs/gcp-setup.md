@@ -26,6 +26,7 @@
 | `bigquerystorage.googleapis.com`      | BigQuery Storage API                      |
 | `billingbudgets.googleapis.com`       | Cloud Billing Budget API                  |
 | `cloudapis.googleapis.com`            | Google Cloud APIs                         |
+| `cloudbuild.googleapis.com`           |                                           |
 | `cloudresourcemanager.googleapis.com` | Cloud Resource Manager API                |
 | `cloudtrace.googleapis.com`           | Cloud Trace API                           |
 | `datastore.googleapis.com`            | Cloud Datastore API                       |
